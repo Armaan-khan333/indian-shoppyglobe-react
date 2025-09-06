@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* India theme: saffron & green */
+:root{
+  --saffron: #ff6f00;
+  --white: white;
+  --green: green;
+}
+
+html,body,#root{height:100%}
+body{
+  @apply antialiased text-slate-900;
+  font-family: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #fffaf0, #f3fff5);
+}
+
+/* Headings */
+h1,h2,h3,h4{ font-family: 'Poppins', sans-serif; color: var(--green); }
+
+.container{ @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+.header{ @apply sticky top-0 z-50 bg-white/75 backdrop-blur border-b border-slate-200; }
+.logo-pill{ background: linear-gradient(90deg,#ff6f00,#ffb74d); }
+
+.card{ @apply bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden; }
+.card-body{ @apply p-4; }
+
+.btn{ @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-semibold transition; }
+.btn-primary{ background: linear-gradient(90deg,var(--saffron),#ffb74d); color: white; box-shadow: 0 8px 30px rgba(255,111,0,0.12); }
+.btn-ghost{ @apply border border-slate-200 text-slate-700 hover:bg-slate-50; }
+
+.navlink{ @apply px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100; }
+.navlink-active{ @apply bg-emerald-50 text-emerald-700; }
+
+img{ display:block; width:100%; height:auto; object-fit:cover; }
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+.inr::before{ content: '₹\00a0'; } /* shows INR symbol before price */
+
+@media (max-width:640px){ .h-48{ height:220px; } }

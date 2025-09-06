@@ -1,0 +1,11 @@
+import React, { useMemo, useState } from 'react'
+import useProducts from '../hooks/useProducts'
+import ProductCard from '../components/ProductCard.jsx'
+export default function Products(){ const { products, loading, error } = useProducts(); const [q,setQ]=useState(''); const [category,setCategory]=useState('All'); const [sort,setSort]=useState('title'); const categories = useMemo(()=> ['All', ...Array.from(new Set(products.map(p=>p.category)))], [products]); const filtered = useMemo(()=>{ let list = products; if(category!=='All') list=list.filter(p=>p.category===category); if(q) list=list.filter(p=> p.title.toLowerCase().includes(q.toLowerCase())||p.brand.toLowerCase().includes(q.toLowerCase())); if(sort==='title') list=list.slice().sort((a,b)=>a.title.localeCompare(b.title)); if(sort==='price') list=list.slice().sort((a,b)=>a.price-b.price); if(sort==='rating') list=list.slice().sort((a,b)=>b.rating-a.rating); return list },[products,q,category,sort]); return (
+  <div className="space-y-6">
+    <div className="card"><div className="card-body flex flex-col md:flex-row gap-3 md:items-end"><div style={{flex:1}}><label className="text-sm font-medium text-slate-700">Search</label><input value={q} onChange={e=>setQ(e.target.value)} className="w-full mt-1 rounded-xl border border-slate-300 px-3 py-2" placeholder="Search by title or brand..."/></div><div><label className="text-sm font-medium text-slate-700">Category</label><select value={category} onChange={e=>setCategory(e.target.value)} className="mt-1 rounded-xl border border-slate-300 px-3 py-2">{categories.map(c=> <option key={c} value={c}>{c}</option>)}</select></div><div><label className="text-sm font-medium text-slate-700">Sort</label><select value={sort} onChange={e=>setSort(e.target.value)} className="mt-1 rounded-xl border border-slate-300 px-3 py-2"><option value="title">Title</option><option value="price">Price</option><option value="rating">Rating</option></select></div><div className="md:ml-auto text-sm text-slate-500">{filtered.length} result(s)</div></div></div>
+    {loading && <div>Loading...</div>}
+    {error && <div className="text-red-600">Error: {error}</div>}
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">{filtered.map(p=> <ProductCard key={p.id} p={p} />)}</div>
+  </div>
+) }

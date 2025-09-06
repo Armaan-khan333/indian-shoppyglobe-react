@@ -1,0 +1,10 @@
+import React from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { removeItem, updateQty, clearCart } from '../store/cartSlice.js'
+import { Link, useNavigate } from 'react-router-dom'
+export default function Cart(){ const items = useSelector(s=>s.cart.items); const dispatch = useDispatch(); const nav = useNavigate(); const total = items.reduce((s,i)=> s + (i.price * i.quantity), 0); function changeQty(id,q){ if(q<1) return; dispatch(updateQty({id, quantity:q})) } function remove(id){ dispatch(removeItem(id)) } if(items.length === 0) return (<div className="text-center"><h2 className="text-xl font-semibold">Your cart is empty</h2><Link to="/products" className="btn btn-primary mt-4 inline-block">Browse Products</Link></div>); return (
+  <div className="space-y-6">
+    <div className="card"><div className="card-body space-y-4">{items.map(it=> (<div key={it.id} className="flex items-center gap-4"><img src={it.thumbnail || `https://picsum.photos/seed/${it.id}/120/120`} alt={it.title} className="w-20 h-20 object-cover rounded" /><div className="flex-1"><div className="font-semibold">{it.title}</div><div className="text-sm text-slate-500"><span className="inr"></span>{it.price}</div></div><div className="flex items-center gap-2"><input type="number" value={it.quantity} min="1" onChange={e=>changeQty(it.id, Number(e.target.value))} className="w-20 rounded-xl border px-2 py-1"/><button className="btn btn-ghost" onClick={()=>remove(it.id)}>Remove</button></div></div>))}</div></div>
+    <div className="card card-body"><div className="flex items-center justify-between"><div className="text-lg font-semibold">Total</div><div className="text-xl font-bold"><span className="inr"></span>{total.toFixed(2)}</div></div><div className="mt-4 flex items-center gap-3"><button className="btn btn-primary" onClick={()=>nav('/checkout')}>Proceed to Checkout</button><button className="btn btn-ghost" onClick={()=>dispatch(clearCart())}>Clear Cart</button></div></div>
+  </div>
+) }

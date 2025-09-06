@@ -1,0 +1,3 @@
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+export default function useProducts(){ const [products,setProducts]=useState([]); const [loading,setLoading]=useState(true); const [error,setError]=useState(null); useEffect(()=>{ let mounted=true; setLoading(true); axios.get('https://dummyjson.com/products?limit=0').then(res=>{ if(!mounted) return; setProducts(res.data.products||[]); setError(null)}).catch(err=>{ if(!mounted) return; setError(err.message||'Failed') }).finally(()=> mounted && setLoading(false)); return ()=> mounted=false },[]); return { products, loading, error } }
